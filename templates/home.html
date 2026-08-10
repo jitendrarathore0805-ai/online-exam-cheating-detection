@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MITS Online Exam Portal</title>
+    <link rel="icon" type="image/jpg" href="static/logo.jpg">
+    <style>
+        body {
+            
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #243f7a, #0c50c6);
+            color: white;
+            text-align: center;
+            animation: fadeInPage 1.2s ease-in-out;
+        }
+       
+        .container {
+            margin-top: 100px;
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h2 {
+            font-weight: normal;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: block;
+            width: 250px;
+            margin: 15px auto;
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .student {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .teacher {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+            opacity: 0.9;
+            box-shadow: 0 0 15px rgba(255,255,255,0.6);
+        }
+
+        footer {
+            margin-top: 80px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+    
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="/static/logo.png" class="logo" alt="MITS Logo">
+
+        <h1>Madhav Institute of Technology & Science</h1>
+        <h2>Online Examination Portal</h2>
+
+        <a href="/student">
+            <button class="btn student"> Student Login</button>
+        </a>
+
+        <a href="/teacher">
+            <button class="btn teacher"> Teacher Login</button>
+        </a>
+
+    </div>
+
+    <footer>
+        © 2026 MITS Exam System | Developed for Academic Use
+    </footer>
+
+</body>
+</html>

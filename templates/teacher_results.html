@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MITS Teacher Results</title>
+     <link rel="icon" type="image/jpeg" href="static/logo.jpeg">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+          background: linear-gradient(to right, #243f7a, #0c50c6);
+            color: white;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .header {
+            text-align: center;
+            padding: 20px;
+            animation: slideDown 0.8s ease;
+        }
+
+        .logo {
+            width: 90px;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        h1 {
+            margin: 10px 0 5px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color:#0f2347;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            animation: fadeIn 1.5s ease;
+        }
+
+        th {
+            background: #1e3c72;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e6ecff;
+            transform: scale(1.01);
+            transition: 0.3s;
+        }
+
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 25px auto 0;
+            padding: 12px;
+            text-align: center;
+            background: #0c50c6;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+            animation: fadeIn 2s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <img src="/static/logo.png" class="logo" alt="MITS Logo">
+        <h1>Madhav Institute of Technology & Science</h1>
+        <h3>Teacher Results Dashboard</h3>
+    </div>
+
+    <div class="container">
+
+        <h2>Student Performance</h2>
+
+        <table>
+            <tr>
+                <th>Enrollment Number</th>
+                <th>Marks</th>
+            </tr>
+
+            {% for r in results %}
+            <tr>
+                <td>{{ r.name }}</td>
+                <td>{{ r.score }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a href="/teacher/dashboard" class="back-btn"> Back to Dashboard</a>
+
+    </div>
+
+    <footer>
+        © 2026 MITS Exam System | Results Panel
+    </footer>
+
+</body>
+</html>

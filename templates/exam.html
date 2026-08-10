@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>MITS Exam</title>
+
+    <link rel="icon" type="image/jpeg" href="/static/logo.jpeg">
+
+    <style>
+
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f6f9;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        header {
+            background: #0c50c6;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timer-box {
+            font-size: 18px;
+            background: #0c50c6;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .question {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        .question:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .question:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .question:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .question:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .question:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question:hover {
+            transform: scale(1.02);
+            transition: 0.3s;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header>
+
+    <div>
+        <h2>Madhav Institute of Technology & Science, Gwalior</h2>
+    </div>
+
+    <div class="timer-box">
+        Time Left:
+        <span id="timer">10:00</span>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+<form method="POST" id="examForm">
+
+    <input
+        type="hidden"
+        name="time_taken"
+        id="time_taken"
+    >
+
+    {% for q in questions %}
+
+    <div class="question">
+
+        <p>
+            <b>
+                {{ loop.index }}. {{ q.question }}
+            </b>
+        </p>
+
+        <input
+            type="radio"
+            name="q{{ loop.index0 }}"
+            value="A"
+        >
+        {{ q.A }}
+
+        <br>
+
+        <input
+            type="radio"
+            name="q{{ loop.index0 }}"
+            value="B"
+        >
+        {{ q.B }}
+
+        <br>
+
+        <input
+            type="radio"
+            name="q{{ loop.index0 }}"
+            value="C"
+        >
+        {{ q.C }}
+
+        <br>
+
+        <input
+            type="radio"
+            name="q{{ loop.index0 }}"
+            value="D"
+        >
+        {{ q.D }}
+
+    </div>
+
+    {% endfor %}
+
+
+    <button type="submit">
+        Submit Exam
+    </button>
+
+</form>
+
+</div>
+
+
+<script>
+
+
+// ========================================================
+// EXAM VARIABLES
+// ========================================================
+
+let totalTimeMinutes = 10;
+
+let submitted = false;
+
+let form = document.getElementById("examForm");
+
+
+// ========================================================
+// TIMER
+// ========================================================
+
+if (!localStorage.getItem("startTime")) {
+
+    localStorage.setItem(
+        "startTime",
+        Date.now()
+    );
+
+}
+
+
+let savedEndTime =
+    localStorage.getItem("examEndTime");
+
+let endTime;
+
+
+if (
+    savedEndTime &&
+    !isNaN(savedEndTime)
+) {
+
+    endTime = parseInt(savedEndTime);
+
+} else {
+
+    endTime =
+        Date.now()
+        +
+        totalTimeMinutes * 60 * 1000;
+
+    localStorage.setItem(
+        "examEndTime",
+        endTime
+    );
+
+}
+
+
+// ========================================================
+// UPDATE TIMER
+// ========================================================
+
+function updateTimer() {
+
+    let remaining =
+        Math.floor(
+            (endTime - Date.now()) / 1000
+        );
+
+
+    if (remaining <= 0) {
+
+        clearInterval(timerInterval);
+
+        document.getElementById("timer")
+            .innerText = "00:00";
+
+        alert(
+            "Time Up! Exam Auto Submitted."
+        );
+
+        submitExam();
+
+        return;
+    }
+
+
+    let minutes =
+        Math.floor(remaining / 60);
+
+    let seconds =
+        remaining % 60;
+
+
+    document.getElementById("timer")
+        .innerText =
+        String(minutes).padStart(2, "0")
+        +
+        ":"
+        +
+        String(seconds).padStart(2, "0");
+}
+
+
+let timerInterval =
+    setInterval(updateTimer, 1000);
+
+
+// ========================================================
+// SUBMIT EXAM
+// ========================================================
+
+function submitExam() {
+
+    window.onblur = null;
+
+
+    if (!submitted) {
+
+        submitted = true;
+
+
+        let startTime =
+            localStorage.getItem("startTime");
+
+        let endTimeNow =
+            Date.now();
+
+
+        let timeTaken =
+            Math.floor(
+                (endTimeNow - startTime) / 1000
+            );
+
+
+        document.getElementById(
+            "time_taken"
+        ).value = timeTaken;
+
+
+        localStorage.removeItem(
+            "examEndTime"
+        );
+
+        localStorage.removeItem(
+            "startTime"
+        );
+
+
+        /*
+         * Submit the actual form.
+         * Flask will calculate score and save result.
+         */
+
+        form.submit();
+
+    }
+
+}
+
+
+// ========================================================
+// NORMAL SUBMISSION
+// ========================================================
+
+form.addEventListener(
+    "submit",
+    function(e) {
+
+        e.preventDefault();
+
+        submitExam();
+
+    }
+);
+
+
+// ========================================================
+// TAB SWITCH DETECTION
+// ========================================================
+
+document.addEventListener(
+    "visibilitychange",
+    function() {
+
+        if (document.hidden && !submitted) {
+
+            fetch(
+                "/warning",
+                {
+                    method: "POST"
+                }
+            )
+
+            .then(
+                response => response.text()
+            )
+
+            .then(
+                data => {
+
+                    /*
+                     * Third warning:
+                     * submit the actual exam.
+                     */
+
+                    if (data === "submit") {
+
+                        alert(
+                            "Three tab-switch violations detected. Your exam will be submitted."
+                        );
+
+                        submitExam();
+
+                    }
+
+                }
+            )
+
+            .catch(
+                error => {
+
+                    console.error(
+                        "Warning request failed:",
+                        error
+                    );
+
+                }
+            );
+
+        }
+
+    }
+);
+
+
+// ========================================================
+// PRINT SCREEN
+// ========================================================
+
+document.addEventListener(
+    "keyup",
+    function(e) {
+
+        if (e.key === "PrintScreen") {
+
+            document.body.style.filter =
+                "blur(10px)";
+
+
+            setTimeout(
+                () => {
+
+                    document.body.style.filter =
+                        "none";
+
+                },
+                2000
+            );
+
+        }
+
+    }
+);
+
+
+// ========================================================
+// BLOCK COPY / CUT / RIGHT CLICK
+// ========================================================
+
+document.addEventListener(
+    "copy",
+    e => e.preventDefault()
+);
+
+
+document.addEventListener(
+    "cut",
+    e => e.preventDefault()
+);
+
+
+document.addEventListener(
+    "contextmenu",
+    e => e.preventDefault()
+);
+
+
+// ========================================================
+// TAB SWITCH WARNING
+// ========================================================
+
+window.onblur = function() {
+
+    if (!submitted) {
+
+        alert(
+            "Tab switching is not allowed!"
+        );
+
+    }
+
+};
+
+
+// ========================================================
+// BLOCK BACK BUTTON
+// ========================================================
+
+history.pushState(
+    null,
+    null,
+    location.href
+);
+
+
+window.onpopstate = function() {
+
+    history.go(1);
+
+};
+
+
+// ========================================================
+// BLOCK F5 / CTRL + R
+// ========================================================
+
+document.addEventListener(
+    "keydown",
+    function(e) {
+
+        if (
+            e.key === "F5"
+            ||
+            (e.ctrlKey && e.key.toLowerCase() === "r")
+        ) {
+
+            e.preventDefault();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MITS Teacher Dashboard</title>
+     <link rel="icon" type="image/jpeg" href="static/logo.jpeg">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+           background: linear-gradient(to right, #243f7a, #0c50c6);
+            color: white;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            animation: slideDown 1s ease;
+        }
+
+        .logo {
+            width: 100px;
+            animation: zoomIn 1s ease;
+        }
+
+        h1 {
+            margin: 10px 0 5px;
+        }
+
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: slideUp 1s ease;
+        }
+
+        h3 {
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+            transition: 0.3s;
+        }
+
+        input[type="file"]:hover {
+            transform: scale(1.05);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .results {
+            background-color: #115aa8f6;
+            color: white;
+        }
+
+        .logout {
+            background-color: #dc3545;
+            color: white;
+        }
+
+       
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.8;
+            animation: fadeIn 2s ease;
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <div class="header">
+        <img src="/static/logo.png" class="logo" alt="MITS Logo">
+        <h1>Madhav Institute of Technology & Science</h1>
+        <h2> Teacher Dashboard</h2>
+         {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      {% for msg in messages %}
+      <p style="color:rgb(109, 246, 5);">{{ msg }}</p>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+    </div>
+    <div class="container">
+
+        <h3> Upload Questions (CSV)</h3>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button class="btn upload" type="submit">Upload CSV</button>
+        </form>
+
+        <hr>
+
+        <h3> Manage Results</h3>
+
+        <a href="/teacher/results">
+            <button class="btn results">View Results</button>
+        </a>
+
+        <a href="/logout">
+            <button class="btn logout">Logout</button>
+        </a>
+
+        <form action="/teacher/set_password" method="POST">
+            <input type="text" name="password" placeholder="Set Exam Password" required>
+            <button type="submit">Set Password</button>
+        </form>
+
+    </div>
+
+    <footer>
+        © 2026 MITS Exam System 
+    </footer>
+
+</body>
+</html>

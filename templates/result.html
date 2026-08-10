@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MITS Student Result </title>
+ <link rel="icon" type="image/jpeg" href="static/logo.jpeg">
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(to right, #243f7a, #0c50c6);
+    margin: 0;
+}
+.logo {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: #ffffff;
+    padding: 40px;
+    width: 420px;
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.card h2 {
+    margin-bottom: 5px;
+    color: #18294f;  
+    font-weight: 700;
+}
+
+.card p {
+    color: #18294f;   
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.divider {
+    height: 2px;
+    background: #d1d5db;
+    margin: 18px 0;
+}
+
+.score {
+    font-size: 52px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #111827;   
+
+}
+.pass {
+    color: #16a34a;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.fail {
+    color: #dc2626;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.info {
+    text-align: left;
+    margin-top: 15px;
+}
+
+.info p {
+    font-size: 15px;
+    color: #1f2937;  
+}
+
+
+.info b {
+    color: #111827;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+ <img src="/static/logo.png" class="logo" alt="MITS Logo">
+<h2>Madhav institute of Technology and Science</h2>
+<p><strong>Examination Result</strong></p>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for msg in messages %}
+      <p style="color:red;">{{ msg }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="divider"></div>
+
+<div class="info">
+<p><b>Student Name:</b> {{ Name }}</p>
+<p><b>Enrollment Number:</b> {{ user }}</p>
+<p><b>score:</b> {{ score }}</p></p>
+<p><b>Time :</b>{{ (time_taken|int // 60) }} min {{ (time_taken|int % 60) }} sec</p>
+
+
+</div>
+
+<div class="divider"></div>
+</div>
+
+</div>
+
+</body>
+</html>
