@@ -25,18 +25,6 @@ ATTEMPT_FILE = "attempted.txt"
 PASSWORD_FILE = "exam_password.txt"
 PHOTO_FOLDER = "student_photos"
 
-
-# =========================================================
-# EMAIL CONFIGURATION
-# =========================================================
-
-# Set these as environment variables.
-#
-# Windows CMD example:
-# set SMTP_EMAIL=your_email@gmail.com
-# set SMTP_PASSWORD=your_16_digit_app_password
-# set TEACHER_EMAIL=teacher_email@example.com
-
 SMTP_EMAIL = os.getenv("SMTP_EMAIL")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
 TEACHER_EMAIL = os.getenv("TEACHER_EMAIL")
@@ -97,18 +85,10 @@ MITS Online Examination System
 
         message.set_content(email_body)
 
-        # ==========================================
-        # FIND STUDENT PHOTO
-        # ==========================================
-
         photo_path = os.path.join(
             PHOTO_FOLDER,
             user_id + ".jpg"
         )
-
-        # ==========================================
-        # ATTACH STUDENT PHOTO
-        # ==========================================
 
         if os.path.exists(photo_path):
 
@@ -128,10 +108,6 @@ MITS Online Examination System
         else:
 
             print("Student photo not found:", photo_path)
-
-        # ==========================================
-        # SEND EMAIL
-        # ==========================================
 
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
 
